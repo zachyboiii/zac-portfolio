@@ -202,48 +202,64 @@
   position: relative;
 }
 
-/* Gemini-style glow — purple blob */
-.zai__landing::before,
-.zai__landing::after {
+/* Bubble above the heading: same recipe as the hero blob (purple to yellow gradient,
+   morphing radius, slow rotation, blurred edges) at a smaller scale */
+.zai__orb {
+  position: relative;
+  width: min(210px, 26vh);
+  aspect-ratio: 1;
+  margin-bottom: 0.75rem;
+  pointer-events: none;
+  animation: zai-float 7s ease-in-out infinite;
+}
+
+.zai__orb::before {
   content: '';
   position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(60px);
-  z-index: 0;
+  inset: -18%;
+  background: radial-gradient(circle, rgba(113, 6, 235, 0.3), rgba(240, 220, 110, 0.1) 55%, transparent 72%);
+  animation: zai-glow 5s ease-in-out infinite;
 }
 
-.zai__landing::before {
-  width: 420px;
-  height: 260px;
-  background: rgba(113, 6, 235, 0.35);
-  top: calc(50% - 200px);
-  left: calc(50% - 260px);
-  animation: zai-glow-purple 9s ease-in-out infinite;
+.zai__bubble {
+  position: absolute;
+  inset: 0;
+  filter: blur(14px);
+  background-image: linear-gradient(45deg, #7106ebd9, hsl(54, 85%, 73%));
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  animation:
+    zai-morph 9s ease-in-out infinite,
+    zai-spin 18s linear infinite;
 }
 
-/* Gold blob */
-.zai__landing::after {
-  width: 340px;
-  height: 220px;
-  background: rgba(245, 217, 107, 0.22);
-  top: calc(50% - 160px);
-  left: calc(50% - 40px);
-  animation: zai-glow-gold 11s ease-in-out infinite;
+.zai__bubble--b {
+  inset: 12%;
+  filter: blur(18px);
+  opacity: 0.75;
+  background-image: linear-gradient(225deg, #e0489aD9, #7106ebd9 60%, hsl(54, 85%, 73%));
+  animation:
+    zai-morph 7s ease-in-out infinite reverse,
+    zai-spin 13s linear infinite reverse;
 }
 
-@keyframes zai-glow-purple {
-  0%   { transform: translate(0px,    0px)   scale(1);    }
-  33%  { transform: translate(40px,  -30px)  scale(1.12); }
-  66%  { transform: translate(-30px,  25px)  scale(0.92); }
-  100% { transform: translate(0px,    0px)   scale(1);    }
+@keyframes zai-spin { to { transform: rotate(360deg); } }
+
+@keyframes zai-morph {
+  0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  20%      { border-radius: 58% 42% 65% 35% / 47% 55% 45% 53%; }
+  40%      { border-radius: 42% 58% 38% 62% / 56% 38% 62% 44%; }
+  60%      { border-radius: 65% 35% 52% 48% / 36% 62% 38% 64%; }
+  80%      { border-radius: 44% 56% 70% 30% / 55% 44% 56% 45%; }
 }
 
-@keyframes zai-glow-gold {
-  0%   { transform: translate(0px,   0px)   scale(1);    }
-  33%  { transform: translate(-50px, 20px)  scale(0.9);  }
-  66%  { transform: translate(30px, -25px)  scale(1.1);  }
-  100% { transform: translate(0px,   0px)   scale(1);    }
+@keyframes zai-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes zai-glow {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.1); }
 }
 
 .zai__landing > * {

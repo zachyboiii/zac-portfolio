@@ -1,0 +1,148 @@
+.boot,
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 9500; /* above AI menu (9020), below the custom cursor (9999) */
+  font-family: var(--font-body);
+  text-transform: uppercase;
+}
+
+/* ── Boot screen ─────────────────────────── */
+.boot {
+  background: var(--dark);
+  color: var(--beige-bright);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 5%;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.boot__lines {
+  list-style: none;
+  height: 15rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.boot__line {
+  align-self: flex-start;
+  padding: 0.15rem 0.3rem;
+  white-space: nowrap;
+}
+
+.boot__line--on {
+  background: var(--beige-bright);
+  color: var(--dark);
+}
+
+.boot__pct {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.boot__note {
+  justify-self: end;
+  max-width: 24rem;
+  text-align: right;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .boot {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-content: center;
+    gap: 1.5rem;
+    font-size: 0.65rem;
+  }
+  .boot__lines { height: 11rem; width: 100%; }
+  .boot__note { justify-self: center; text-align: center; max-width: 90%; }
+}
+
+/* ── Tour ────────────────────────────────── */
+.tour__spot {
+  position: fixed;
+  border: 1px solid var(--beige-bright);
+  /* the huge shadow dims everything except the highlighted element */
+  box-shadow: 0 0 0 100vmax rgba(26, 24, 24, 0.82);
+  transition: all 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+}
+
+.tour__svg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tour__dot {
+  fill: var(--beige-bright);
+  opacity: 0;
+  animation: tour-fade 0.2s 0.35s forwards;
+}
+
+.tour__line {
+  stroke: var(--beige-bright);
+  stroke-width: 1;
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tour-draw 0.45s 0.45s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes tour-draw { to { stroke-dashoffset: 0; } }
+@keyframes tour-fade { to { opacity: 1; } }
+@keyframes tour-reveal {
+  0%   { opacity: 0; clip-path: inset(0 100% 0 0); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+.tour__card {
+  position: fixed;
+  opacity: 0;
+  animation: tour-reveal 0.4s 0.9s steps(8, end) forwards;
+  background: var(--dark);
+  color: var(--beige);
+  border: 1px solid var(--beige);
+  padding: 1rem;
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.tour__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+  color: var(--beige-bright);
+  letter-spacing: 0.1em;
+}
+
+.tour__body { text-transform: none; }
+
+.tour__actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.tour__actions button {
+  background: none;
+  border: none;
+  color: var(--beige);
+  font: inherit;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.5rem;
+}
+
+.tour__actions .tour__next {
+  background: var(--beige-bright);
+  color: var(--dark);
+}

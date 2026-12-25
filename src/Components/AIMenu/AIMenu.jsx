@@ -11,7 +11,7 @@ export default function AIMenu({ jarvisRef, jarvisMode }) {
   useEffect(() => {
     if (!open) return
     const handler = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) {
+      if (menuRef.current && !menuRef.current.contains(e.target) && !e.target.closest('.tour')) {
         setOpen(false)
       }
     }

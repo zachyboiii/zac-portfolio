@@ -111,6 +111,9 @@ const Hero = () => {
 
     /* ── rAF: lerp blob + spotlight toward target ── */
     const animate = () => {
+      if (document.body.classList.contains('tour-active')) {
+        targetPos.current = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      }
       const LERP = 0.04;
       currentPos.current.x += (targetPos.current.x - currentPos.current.x) * LERP;
       currentPos.current.y += (targetPos.current.y - currentPos.current.y) * LERP;

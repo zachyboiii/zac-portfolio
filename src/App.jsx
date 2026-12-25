@@ -7,6 +7,7 @@ import FloatingBot from './Components/Chat/FloatingBot'
 import GestureControl from './Components/GestureControl/GestureControl'
 import JarvisVoice from './Components/JarvisVoice/JarvisVoice'
 import AIMenu from './Components/AIMenu/AIMenu'
+import Intro from './Components/Intro/Intro'
 import './App.css'
 
 const PADDING = 10;
@@ -140,6 +141,7 @@ const App = () => {
           : <GestureControl ref={jarvisRef} onModeChange={setJarvisMode} />
         }
         <AIMenu jarvisRef={jarvisRef} jarvisMode={jarvisMode} />
+        <Intro />
       </Router>
     </ChatProvider>
   );

@@ -2,15 +2,17 @@ import { buildSystemPrompt } from './systemPrompt'
 
 const API_URL = 'https://openrouter.ai/api/v1/chat/completions'
 
+// Free-tier model IDs change often (a dead one returns 404); refresh from https://openrouter.ai/api/v1/models.
+// Reasoning-only models are left out: they spend the 300-token budget thinking and return no text.
 const FREE_MODELS = [
-  'openai/gpt-oss-120b:free',
-  'openai/gpt-oss-20b:free',
-  'google/gemma-2-9b-it:free',
-  'meta-llama/llama-3.2-3b-instruct:free',
-  'nvidia/nemotron-3-super-120b-a12b:free',
-  'nvidia/nemotron-3-nano-30b-a3b:free',
-  'poolside/laguna-m.1:free',
-  'mistralai/mistral-7b-instruct:free',
+  'google/gemma-4-31b-it:free',
+  'google/gemma-4-26b-a4b-it:free',
+  'z-ai/glm-5.3:free',
+  'nvidia/nemotron-3.5-lightning:free',
+  'nvidia/nemotron-3-ultra-550b-a55b:free',
+  'prime-intellect/intellect-4:free',
+  'recursive/flint-v1.1:free',
+  'liquid/lfm-3-1.7b:free',
 ]
 
 // Parses an SSE stream and calls onChunk for each content delta.
@@ -74,7 +76,8 @@ export async function sendToOpenRouter(conversationHistory, context, onChunk) {
       }),
     })
 
-    if (res.status === 404) continue
+    // Free models are often removed (404), rate-limited (429) or briefly down (5xx): try the next one.
+    if (res.status === 404 || res.status === 429 || res.status >= 500) continue
 
     if (!res.ok) {
       const err = await res.text()

@@ -171,6 +171,10 @@ export default function ZacAI() {
         <div className="zai__content">
           {!hasMessages ? (
             <div className="zai__landing">
+              <div className="zai__orb" aria-hidden="true">
+                <span className="zai__bubble" />
+                <span className="zai__bubble zai__bubble--b" />
+              </div>
               <h1 className="zai__heading">zac.ai</h1>
               <p className="zai__subheading">Ask me anything about Zachary.</p>
               <p className="zai__rag-note">
